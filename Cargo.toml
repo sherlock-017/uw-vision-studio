@@ -1,0 +1,43 @@
+[package]
+name = "uw-vision-studio"
+version = "0.7.0"
+edition = "2024"
+description = "Design, simulate and evaluate underwater robot camera and lighting layouts"
+repository = "https://github.com/sherlock-017/uw-vision-studio"
+readme = "README.md"
+publish = false
+
+[dependencies]
+bevy_app = { version = "0.17", default-features = false, features = ["std"] }
+bevy_ecs = { version = "0.17", default-features = false, features = ["std"] }
+bevy_math = { version = "0.17", default-features = false, features = ["std", "serialize"] }
+eframe = { version = "0.33", default-features = false, features = ["wgpu", "default_fonts", "x11"] }
+egui = "0.33"
+wgpu = { version = "27", default-features = false, features = ["dx12", "vulkan", "wgsl", "std"] }
+gltf = { version = "1.4", default-features = false, features = ["utils", "names"] }
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = "1"
+bytemuck = { version = "1", features = ["derive", "min_const_generics"] }
+rusqlite = { version = "0.37", features = ["bundled"] }
+rfd = { version = "0.15", default-features = false, features = ["xdg-portal", "async-std"] }
+rayon = "1"
+png = "0.18"
+pollster = "0.4"
+anyhow = "1"
+directories = "6"
+csv = "1"
+crc32fast = "1"
+ab_glyph = "0.2"
+epaint_default_fonts = "0.33"
+flate2 = "1"
+
+[profile.dev]
+debug = 0
+opt-level = 1
+
+[profile.release]
+opt-level = 2
+debug = 0
+
+[profile.dev.package."*"]
+opt-level = 1

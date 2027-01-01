@@ -1,0 +1,39 @@
+# Rust builds, generated reports, test captures and release archives
+/target/
+/out/
+/dist/
+/.cargo-local/
+/logs/
+*.log
+*.pdb
+*.exe
+*.zip
+*.mp4
+*.docx
+__pycache__/
+*.pyc
+node_modules/
+
+# Local projects, equipment databases and recordings
+*.uwv
+!/assets/initial.uwv
+*.uwbak
+*.uwrec
+*.arv
+*.sqlite*
+*.db
+*.db-wal
+*.db-shm
+UW-REC-*/
+/recordings/
+
+# Per-machine configuration
+.env
+.env.*
+/.vscode/
+/.idea/
+*.user
+*.swp
+.DS_Store
+Thumbs.db
+Desktop.ini

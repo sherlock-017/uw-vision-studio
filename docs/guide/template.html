@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>UW Vision Studio · 操作图解</title>
+<style>
+*{box-sizing:border-box}html{font:15px/1.65 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;background:#f5f7fa;color:#172637}body,h1,h2,p{margin:0}button,a{font:inherit;color:inherit}button{border:0;padding:0;background:none;cursor:pointer;text-align:left}
+header{background:#131b27;color:#f2f6fb}.inner,main{max-width:1650px;margin:auto;padding:0 clamp(20px,4.6vw,78px)}header .inner{height:64px;display:flex;align-items:center;gap:14px}header b{font-size:19px;letter-spacing:-.2px}header svg{width:31px}header small{color:#bfccdd;margin-left:auto;font-size:13px}header span{padding-left:16px;border-left:1px solid #4a5564;color:#ced9e9}
+nav{display:grid;grid-template-columns:repeat(12,1fr);gap:0 clamp(6px,1vw,16px);border-bottom:1px solid #d7dfe8;margin-bottom:23px}
+nav button{font-size:14px;text-align:center;white-space:nowrap;color:#455a70;font-weight:550;padding:17px 1px 14px;border-bottom:3px solid transparent}nav button[aria-current=true]{color:#1259bd;border-color:#1c63ca}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #3993fa;outline-offset:3px}
+nav button::before{content:attr(data-idx);color:#657890;font-weight:500;margin-right:.47em;font-variant-numeric:tabular-nums}nav button[aria-current=true]::before{color:inherit}
+nav button:hover,a:hover,#more:hover,.controls button:hover{color:#1557ae}
+h1{font-size:clamp(24px,2vw,32px);font-weight:670;line-height:1.36;letter-spacing:.02em}
+.lead{margin:7px 0 22px;color:#52677e}
+.panes{display:grid;grid-template-columns:minmax(0,1fr) clamp(305px,25vw,385px);gap:clamp(18px,2.2vw,38px);align-items:start}
+.figure{position:relative;border-radius:9px;background:#0e1117;box-shadow:0 5px 20px #19283c13}
+.figure img,video{width:100%;height:auto;aspect-ratio:1.6;display:block;border-radius:9px}
+.pin{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:#fff;color:#174278;font-size:14px;text-align:center;font-weight:700;box-shadow:0 0 0 3px #111d3199,0 2px 8px #0e1b3177}.pin[aria-pressed=true]{color:white;background:#1568e6;box-shadow:0 0 0 2px white,0 0 0 8px #4590fc66}.pin:hover{color:white;background:#175ec3}
+aside{min-width:0}#steps>button{display:flex;gap:13px;padding:12px 0;width:100%;border-top:1px solid #d5e0ec;line-height:1.65;color:#43586c;font-size:14px}#steps>button:first-child{border-top:0;padding-top:0}#steps>button>span{flex:1}#steps .chapter:first-child{padding-top:5px}#steps>button:hover b{color:#1259bb}aside b{display:block;font-size:16px;color:#172637;margin:0 0 4px}aside i{font-style:normal;border:1px solid #b7c7dc;min-width:26px;height:26px;text-align:center;border-radius:50%;color:#4c6683;background:#fff;font-weight:650}aside button[aria-pressed=true] i{background:#1660cc;color:#fff;border-color:#1660cc}aside button[aria-pressed=true] b{color:#165ab8}
+#note{margin:6px 0 20px;border-left:3px solid #4a85d9;background:#eaf0f9;padding:13px 15px;font-size:13.5px;color:#264567;line-height:1.84}
+.controls{display:flex;gap:20px;padding:12px 0 16px;color:#52667f;align-items:center;font-size:13px}.controls button{display:flex;align-items:center;gap:6px}.controls #status{margin-left:auto}
+#box{max-width:min(96vw,1680px);width:fit-content;max-height:94vh;border:0;padding:0;background:transparent}#box::backdrop{background:#071222db}#box img{max-width:94vw;max-height:91vh;display:block;object-fit:contain}#box button{position:absolute;top:8px;right:9px;color:white;background:#151f2b;padding:5px 13px;border-radius:5px;border:1px solid #fff6}
+#more{font-size:14px;color:#165ab8;font-weight:600}footer{border-top:1px solid #d6dfeb;margin:22px 0 32px;display:flex;gap:25px;align-items:center;padding:19px 0;color:#54687d;font-size:14px;flex-wrap:wrap}
+a{color:#144f9c;text-underline-offset:4px}footer span{margin-right:auto}aside #steps>button.chapter{padding:8px 0;border:0;gap:15px;align-items:center}.chapter i{color:#376087;border:0;min-width:55px;font:14px/26px Consolas,monospace;background:none;border-radius:5px}.chapter b{font-size:14px;margin:0;font-weight:500}.chapter[aria-pressed=true] b{font-weight:650}
+[hidden]{display:none!important}#videoFail{padding:9px;background:#fbeed8}
+#caption{padding:10px 16px;line-height:1.65;font-size:15px;background:#142134;color:#f2f7ff;text-align:center;border-radius:0 0 9px 9px;min-height:46px}
+figure{margin:0}video{border-radius:9px 9px 0 0}#steps>button.chapter{padding-block:5px}
+@media(min-width:1021px){section{position:sticky;top:16px}}
+@media(max-width:1320px){nav{grid-template-columns:repeat(6,1fr);padding-top:4px}nav button{padding:9px 0 7px}}
+@media(max-width:720px){nav{grid-template-columns:repeat(4,1fr)}aside b{font-size:15px}.controls{flex-wrap:wrap}}
+@media(max-width:1020px){.panes{display:flex;flex-direction:column;gap:10px}aside,section{width:100%}header small{display:none}#steps>button{padding:12px 0}nav{margin-bottom:15px}.lead{margin-bottom:17px}.pin{width:23px;height:23px;font-size:12px}footer{gap:12px}footer span{width:100%}}
+@media(max-width:500px){header b{font-size:16px}header span{font-size:14px;padding-left:11px}header .inner{height:54px;gap:9px}.pin{width:18px;height:18px;font-size:10px}.inner,main{padding:0 14px}.controls{gap:11px}nav{gap:1px 8px;grid-template-columns:repeat(3,1fr);font-size:13px}nav button{font-size:13px}nav button::before{display:none}nav button{padding-block:7px 4px}.controls #status{margin-left:0;flex-grow:1;text-align:right}h1{font-size:21px}}
+</style>
+<header><div class="inner">
+<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2467cf"/><path d="M5 11 Q10 16 16 11 T27 11" fill="none" stroke="#fff" stroke-width="2.7"/><path d="M5 19 Q10 24 16 19 T27 19" fill="none" stroke="#70dfe6" stroke-width="2.7"/></svg>
+<b>UW Vision Studio</b><span>操作图解</span><small>Windows x64　/　0.7.0</small></div></header>
+<main>
+<nav aria-label="使用主题" id="tabs"></nav>
+<h1 id="topic"></h1>
+<p class="lead" id="lead"></p>
+<div class="panes">
+<section>
+<div class="figure">
+<img id="screen" width="1440" height="900" alt="">
+<div id="pins"></div>
+<video id="movie" controls preload="metadata" playsinline src="操作演示.mp4" hidden></video>
+<p id="caption" hidden></p>
+</div>
+<p id="videoFail" hidden>本机浏览器无法直接播放。可使用系统播放器打开同目录的操作演示。</p>
+<div class="controls">
+<button id="full">放大原图 ↗</button>
+<button id="labels">隐藏标记</button>
+<a id="download" href="操作演示.mp4" hidden>在播放器中查看</a>
+<span id="status"></span>
+</div>
+</section>
+<aside><div id="steps"></div><p id="note"></p><button id="more"></button></aside>
+</div>
+<footer><span>ARV 2500　/　随包资料</span><a href="examples/UW-Vision-Report.docx" download>两套方案 Word 报告</a><a href="examples/UW-Assessment-01.html">水平环视 ↗</a><a href="examples/UW-Assessment-02.html">全方向覆盖 ↗</a><a href="examples/ARV-2500.uwv" download>另存示例工程</a></footer>
+<dialog id="box" aria-label="界面截图"><img id="original" alt=""><button id="close">关闭　Esc</button></dialog>
+<noscript>请启用本地 JavaScript 查看交互图解，或查看随程序提供的快速开始和使用指南。</noscript>
+</main>
+<script>
+const cues=/* TOUR_CUES */[];
+const pages=[
+{tab:"01　新建工程",image:"setup.png",title:"先定观测任务，再让程序找安装位置",intro:"打开工程中心，点“新建工程”。先选机器人和视觉设备，第三步在机体上确认允许安装的位置。",steps:[
+[280,223,"选择需要覆盖的区域","水平环视检查柱面。全方向同时检查柱面、球面和海底面。图中三种颜色分别对应这三个目标。"],
+[636,352,"限定安装位置","选择半嵌入、外置或内嵌。切至安装面后，可直接点三维模型开放或关闭对应面。确认设备之间要保留的净距。"],
+[403,480,"设定推荐条件","上限只计环视相机。先确保目标面通过，再按盲区阈值、台数或最小盲区选出推荐布局。"],
+[1216,847,"创建并分析","检查目标半径、柱面高度和机体中心离底高度。开始分析后会进入工作台并自动显示推荐方案。"]],
+note:"也可以在工程中心点“打开示例”，立即体验后续操作。机体是 2500 × 800 × 500 mm 的 ARV 2500，环视镜头使用标称水下视场 140° × 88°。"},
+{tab:"02　比较台数",image:"live-view.png",title:"全方向目标面已通过，还要不要多装一台？",intro:"打开示例的全方向方案。先点左侧 8 台，再点 9 台，观察机身、下方画面和右侧指标同步变化。",steps:[
+[294,531,"分清最少台数和推荐台数","8 台已通过指定目标面，但距壳 50 cm 内仍有 5.16% 的盲区。切到 9 台后降为 4.75%，首次满足 5% 的要求。"],
+[807,347,"在机体上找设备","双击编号定位。虚线标签表示当前视角下设备被机体挡住。按 B 看全部镜头都看不到的近场采样点。"],
+[1282,463,"看清变化发生在哪里","点“对比方案”核对两个布局。右侧“展开详情”可分别查看每个目标面、剖面和近场盲区。"],
+[766,740,"直接验证安装结果","点击原图检查单台相机，点融合图放大环视效果。“巡检预演”让机器人按固定航线运动。"]],
+note:"示例允许参考已有机位。新建的空白环视布局没有这组参考位姿，同样的全方向条件下会得到目标最少 9 台、推荐 10 台。两者都另有 1 台主视。"},
+{tab:"03　查覆盖变化",image:"changes.png",title:"第 9 台相机让哪里看得更清楚？",intro:"选回 9 台，点“对比方案”。这里从 8 台对照方案出发，检查当前 9 台方案。",steps:[
+[1183,255,"找出新增和失去的区域","在 45,576 个共同水体位置中，绿色新增 226 点，橙色失去 35 点。点任一项可跳到变化集中区域。"],
+[619,709,"逐层检查","图中是水平切片，右上角统计整个近场。拖动底部高度轴查看其他层。高度轴上方为新增数量，下方为失去数量。"],
+[1320,116,"同时核对补光","把指标切至“可见且光达”。原有灯位保持不变时，新增符合两项要求的仅 33 点。几何光束可达不保证实际照度。"],
+[1258,518,"追到具体镜头","切回“相机可见”，点“新增”。查看右侧当前行的相机，点“机位”把这个样点带回三维图。"]],
+note:"6 个位置仅在某一套布局里是水体，已从差异统计中排除。两套方案各自的盲区率按本方案有效水体计算。"},
+{tab:"04　核对机位",image:"trace.png",title:"从一个空间点查到相机原图",intro:"这个样点在右后方。负责看见它的 C09 安装在右舷前部，沿机壳朝后看。",steps:[
+[461,414,"复核几何通视","绿色连线从镜头光心连到样点，顶部状态条显示距离。超出视场或受到遮挡时会显示原因。视场线的显示长度不限制计算距离。"],
+[896,224,"原图与三维位置往返","点“原图”查看理论投影。点“定位机位”可带着样点回来。选其他镜头，可以检查同一个点是否仍然看得到。"],
+[685,765,"检查实拍前的风险","下方十字表示按当前镜头模型计算的投影。场景中未必恰好有物体落在该点，现场还需检查水下标定、遮挡、浑浊度与照明。"],
+[1160,850,"保留原方案，再微调","点“采用后编辑”，拖动编号沿壳面调整。可对照盲区变化，或一键还原本次调整。到“分析详情”导出报告、坐标或工程。"]],
+note:"这里使用三维仿真。主视独立观察，环视拼接使用多路环视图像。深度模式另需模拟深度。"},
+{tab:"05　盲区复核",image:"risk.png",title:"贴着机壳的区域，哪一层最容易漏看？",intro:"回到示例的 9 台候选，在右侧分析结果点“复核”。先看分层，再检查其中一台掉线时的结果。",steps:[
+[529,350,"把 50 cm 近场拆开看","最里面 10 cm 有 1,175 个盲点，占该层水体样点的 22.63%。最外层的盲区只有 0.46%。整体 4.75% 会掩盖这种差异。"],
+[1110,353,"定位到水体点","点本行“查盲点”，在三维视图查看这一层的首个盲点。沿机壳检查遮挡，必要时在分析设置里圈定作业区。"],
+[463,263,"试一台相机中断","切到“单路断流”。这个方案若失去 C04，会新增 3,376 个盲点，近场盲区上升至 12.15%。点对应机位进入仿真。"],
+[1054,263,"检查结果是否稳定","用“参数敏感性”复查视场变化或采样条件。“重叠矩阵”可找到共同看见同一区域的镜头。"]],
+note:"“目标面通过”只涵盖所选目标面上的离散采样点。要求贴壳观察时，给作业区另设上限，必要时设成 0%，再重新搜索。"},
+{tab:"06　精密布置",image:"precision.png",title:"用四视图复核设备落点与安装间距",intro:"在安装布局点“精密布置”。候选可直接查看，需要移动时先采用方案。这里用原有 10 台环视布局演示调灯。",steps:[
+[465,372,"选设备，沿轴调整","点击编号或设备圆点，拖动彩色轴平移。Ctrl 或 Shift 多选。俯视图左右沿 X 轴，上方为左舷。"],
+[1239,542,"复核坐标基准","相机位置取壳体后端面中心，灯具取出光面中心。尺寸用 mm，角度用度。可直接输入数值，拖动步长设成 0 可关闭吸附。"],
+[373,145,"量距、剖切和禁装区","正投影视图支持量距、移动剖面和框选禁装区。修改前先确认当前视图控制的两个轴。"],
+[1320,470,"批量处理和装配检查","按需求做增量调整、阵列或镜像。检查相邻设备、禁装区和出线预留。锁定位姿可防止批量改动。"]],
+note:"几何检查使用保守包络。实际支架、密封舱、线缆弯折和装配公差仍需结合结构图确认。"},
+{tab:"07　补光设计",image:"lighting.png",title:"同时比较成像范围、照度和灯组功耗",intro:"在精密布置点“补光设计”。先选择近场或目标面，输入照度和消光参数，再决定哪些灯具可以移动或调节。",steps:[
+[310,220,"明确照明要求","本例按 100 lx、消光系数 0.25 /m 估算。功耗上限为 0 时不额外限制。灯具的额定功率和光通量可在设备库管理。"],
+[279,486,"限定可调参数","本例固定位置，允许调角和独立调光。先锁定已经定型的灯，选择侧重覆盖、省电或抑制亮雾，再点“优化灯组”。"],
+[787,455,"读同一区域的变化","可见且照度达标的比例由 55.18% 升至 85.06%。亮雾指数也上升，近场几何盲区略增。用“灯位与调光”确认是哪几盏灯改变了方向。"],
+[1143,806,"另存后复查","另存优化方案，回到安装布局检查设备遮挡，再到仿真里切换水体条件，比较近镜高亮区域。"]],
+note:"图中是仿真估算。光束可达只检查方向和遮挡，照度达标另外计算光通量、距离及水体损耗。两种结果均需用实测数据校正。"},
+{tab:"08　拼接质量",image:"seams.png",title:"从融合图上的色差追到参与拼接的镜头",intro:"在仿真验证中选择融合视角，点“拼接质量”冻结当前帧。保持同一时刻，逐项核对原始输入和接缝。",steps:[
+[321,395,"读懂颜色","灰色是机身，黑色没有输入，深蓝为单路。重叠区从青绿、黄色到红色表示色差增大。点像素查看来源。"],
+[627,193,"查看相机配对","用“相机配对”找出相邻镜头。颜色相近但结构错位时，先检查视差、相机外参和同步情况。"],
+[1088,399,"按重叠区校色","点“计算增益并复测”，也可以调整单路 RGB。校色只作用于融合，原图保留。"],
+[1102,232,"复测拼接方式","对同一帧切换加权、自适应和主路优先。观察高色差比例及局部结构，避免把没有输入的黑区误判为接缝。"]],
+note:"这里统计融合输出像素。高色差占比的分母是重叠像素。空间盲区使用水体采样点，两者不能直接换算。深度融合需要模拟深度。"},
+{tab:"09　录制回放",image:"recording.png",title:"先用随包录像验证十路回放",intro:"进入“仿真验证”，点“录制”。可以直接查看随包 9 台环视加 1 台主视的示例，也可以保存自己的多路画面。",steps:[
+[786,451,"不接相机也可以试","点“回放 10 路示例”，打开视频墙，播放或拖动时间轴，再切回“原图与融合”。这组 2 秒的仿真录像可直接离线读取。"],
+[834,276,"估算磁盘负担","录制保留当前工作分辨率。提高采集频率前先看原始数据量，建议先用短片检查写盘能否跟上。"],
+[1143,766,"录制自己的画面","点“选择目录录制”，结束后保留本次生成的完整目录。原图、融合图和配套工程分开保存。"],
+[989,765,"再次打开或换机","点“打开录像”，选录制目录中的 recording.uwrec。录像内含当时的工程，彩色回放可切换碗面、鸟瞰、环带或球面。"]],
+note:"这张图以 11 路仿真输入展示录制入口。点击回放示例会载入配套的 10 路机位。回放不依赖 FFmpeg，外部 MP4 或 RTSP 需要另装解码程序。"},
+{tab:"10　视频接入",image:"file-status.png",title:"逐路确认解码、时间偏差与掉帧",intro:"在仿真验证点“视频源”。F1 的“本机环境”显示检测到的 FFmpeg 路径。可以先用随包 5 秒的十路 MP4 复测，再接网络相机。",steps:[
+[867,129,"核对每路输入","在“接入配置”加载随包测试片，或按机位绑定本地文件或 RTSP。按 C01、M01 等编号核对画面，文件与网络流分开接入。"],
+[595,256,"确认解码方式","在“通道状态”查看实际使用的后端。图中为本机自动选出的 DXVA2。切换画质复测时，同时检查跳过数及重连数。"],
+[851,321,"检查时间差","差值相对组时间。容差默认 ±20 ms。若要把路间时差控制在 20 ms 内，可设为 ±10 ms 后重新接入，并复查齐帧率。缺失或超差的画面不参与融合。"],
+[1135,664,"留存现场记录","点“导出复测记录”，保存 CSV 或 JSON。对比齐帧率、路间时差、断流和重连，用同一批输入复测不同电脑。"]],
+note:"本地文件按各自首帧起算。图中 0.0 ms 来自同一仿真时钟，实机还需要验证时钟、同步触发和传输延迟。"},
+{tab:"11　归档报告",image:"history.png",title:"保存评审版本，带着工程和设备库换机",intro:"在工程中心点“历史与备份”。日常编辑可以自动保存，评审前给重要版本命名，再导出独立备份。",steps:[
+[848,134,"保存命名版本","填入容易辨认的名称，点“保存版本”。命名版本保留到手动移除，最近 16 份自动保存另列。"],
+[712,313,"先看内容，再决定恢复范围","选中版本，查看内部工程、设备库以及每套方案的相机与灯具数量。支持仅恢复一个工程、合并设备库或全部导入。"],
+[1097,135,"导出与读取备份","用 .uwbak 搬运当前工作区和自定义模型，恢复时增加副本。历史记录、外部录像和轨迹要另行保存。单个工程可以用 .uwv 交换。"],
+[1208,766,"生成可编辑报告","恢复所选工程后关闭此窗口，在工程中心点“工程报告”。单个方案可从“分析详情 → 导出结果”导出 Word 和安装清单。"]],
+note:"报告包含多角度安装图、近场盲区、相机和灯位坐标、仿真画面及校核条件。下方链接可打开随包两套示例的 Word 报告。"},
+{tab:"12　操作演示",title:"从空白工程到十路回放",intro:"约两分半钟的程序操作演示。点击章节跳到对应步骤。演示逐帧录制，播放速度不代表设备性能。",steps:[
+[0,"新建工程与设备选型"],[7.208,"设置覆盖任务和安装约束"],[14.541,"查看推荐与最少台数"],[19.125,"复核盲区、断流和重叠"],[29.666,"四视图和剖切"],[34,"联合调整灯位与亮度"],[43.458,"对比布局和追踪机位"],[57.625,"盲区与相机独占区域"],[68.916,"巡检运动与同步视频墙"],[81.208,"模拟断流与恢复"],[93.125,"冻结画面检查接缝"],[101.25,"同帧对比"],[108,"安装清单和微调"],[126.791,"导出 Word 报告"],[131.583,"配置视频源"],[134.416,"十路回放和通道复测"],[144.833,"命名版本与备份"]],
+note:"演示从空白机位搜索，预置工程以已有机位作参考，两者的候选集合不同。若电脑负载较高，可先切至节能档，使用性能测试与 examples/performance.json 对照。"}
+];
+const chapterIds=[1,3,5,6,8,9,11,14,17,20,24,25,26,29,30,31,33];
+pages.at(-1).steps.forEach((s,i)=>{s[0]=cues[chapterIds[i]-1]?.[0]??s[0]});
+const el=id=>document.getElementById(id);
+const movie=el("movie"), screenEl=el("screen"), nav=el("tabs"),box=el("box");
+let page=0;
+function button(s,title,go){
+ const node=document.createElement("button");node.textContent=s;node.title=title;node.onclick=go;return node;
+}
+pages.forEach((p,i)=>{const tab=button(p.tab.slice(3),p.title,()=>go(i));tab.dataset.idx=p.tab.slice(0,2);nav.append(tab);});
+function select(i){
+ for(const parent of [el("steps"),el("pins")]){
+  [...parent.children].forEach((node,k)=>node.setAttribute("aria-pressed",k===i?"true":"false"));
+ }
+}
+function clock(s){
+ return String(Math.floor(s/60)).padStart(2,"0")+":"+String(Math.floor(s%60)).padStart(2,"0");
+}
+function go(i){
+ if(location.hash==="#"+(i+1)) draw(i);
+ else location.hash=String(i+1);
+}
+function draw(i){
+ page=i; const p=pages[i], video=!p.image;
+ [...nav.children].forEach((node,k)=>node.setAttribute("aria-current",k===i?"true":"false"));
+ nav.children[i].scrollIntoView({block:"nearest",inline:"nearest"});
+ el("topic").textContent=p.title; el("lead").textContent=p.intro;el("note").textContent=p.note;
+ const steps=el("steps"),pins=el("pins");
+ steps.replaceChildren(); pins.replaceChildren();
+ el("more").textContent=i===pages.length-1?"返回新建工程 ↑":"下一步　"+pages[i+1].tab.slice(3)+" →";
+ el("more").onclick=()=>go((page+1)%pages.length);
+ el("caption").hidden=!video;
+ movie.hidden=!video;el("download").hidden=!video;screenEl.hidden=video;
+ el("full").hidden=video;el("labels").hidden=video;el("videoFail").hidden=!(video&&movie.error);
+ if(!video){movie.pause();screenEl.src=p.image;screenEl.alt=p.title;}
+ el("status").textContent=video?clock(movie.currentTime)+" / "+clock(movie.duration||150.58):"点击图中数字或步骤定位";
+ p.steps.forEach((entry,k)=>{
+   const label=entry[video?1:2];
+   const action=()=>{
+     select(k);
+     if(video){
+       movie.currentTime=entry[0];
+       movie.play().catch(()=>el("videoFail").hidden=false);
+     }else{pins.hidden=false;el("labels").textContent="隐藏标记";}
+   };
+   const row=button("",label,action), number=document.createElement("i"),body=document.createElement("span"),title=document.createElement("b");
+   number.textContent=video?clock(entry[0]):String(k+1);
+   title.textContent=label; body.append(title); row.append(number,body);steps.append(row);
+   if(video){row.className="chapter";return;}
+   body.append(document.createTextNode(entry[3]));
+   const pin=button(k+1,label,action);pin.className="pin";pin.setAttribute("aria-label",label);
+   pin.style.left=entry[0]/14.4+"%";pin.style.top=entry[1]/9+"%";pins.append(pin);
+ });
+ if(video)refreshMovie();else select(0);
+ window.scrollTo(0,0);
+}
+function refreshMovie(){
+ if(movie.hidden)return;
+ const s=movie.currentTime;
+ const active=pages[page].steps.filter(t=>t[0]<=s+0.01).length-1;
+ select(Math.max(0,active));
+ el("status").textContent=clock(s)+" / "+clock(movie.duration||150.58);
+ el("caption").textContent=cues.filter(c=>c[0]<=s+.01).at(-1)?.[1]??"";
+}
+movie.addEventListener("timeupdate",refreshMovie);
+movie.addEventListener("loadedmetadata",refreshMovie);
+movie.addEventListener("error",()=>{if(!movie.hidden)el("videoFail").hidden=false;});
+el("labels").onclick=()=>{el("pins").hidden=!el("pins").hidden;el("labels").textContent=el("pins").hidden?"显示标记":"隐藏标记";};
+el("full").onclick=()=>{el("original").src=screenEl.src;el("original").alt=screenEl.alt;box.showModal();};
+box.onclick=()=>box.close();
+function route(){
+ const n=Number(location.hash.slice(1))-1;
+ draw(Number.isInteger(n)&&n>=0&&n<pages.length?n:0);
+}
+window.onhashchange=route;
+route();
+</script>
+</html>

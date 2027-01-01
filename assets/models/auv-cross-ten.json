@@ -1,0 +1,194 @@
+{
+  "modelName": "概念机身   /   整机高 500 mm",
+  "lens": null,
+  "radius": 2,
+  "altitude": 1,
+  "mount": "half",
+  "layout": "10 台 · 近场交叉",
+  "camera": {
+    "model": "SW-S97K8-2D6X10-WJ-500",
+    "source": "用户提供的产品规格截图，未做水下实测标定",
+    "underwaterFovDeg": [
+      140,
+      88
+    ],
+    "airFovDeg": [
+      180,
+      105
+    ],
+    "projection": null,
+    "intrinsics": null,
+    "distortion": null,
+    "opticalCenterOffsetMm": null,
+    "lensNote": "平面视角，无暗角",
+    "modes": [
+      [
+        3840,
+        2160,
+        60
+      ],
+      [
+        2592,
+        1944,
+        60
+      ],
+      [
+        2560,
+        1440,
+        60
+      ]
+    ],
+    "sensor": "1/1.2 inch CMOS",
+    "minLuxAtF1_2": {
+      "color": 0.0001,
+      "monochrome": 0.00001
+    },
+    "builtInLight": false,
+    "body": {
+      "diameterMm": 97,
+      "lengthMm": 155,
+      "massKg": 2.5,
+      "material": "海水级不锈钢"
+    },
+    "ingress": "IP68",
+    "ratedDepthM": 500,
+    "ratedPressureKPa": 5000,
+    "supplyVdc": 24,
+    "connectorPins": 8,
+    "cable": {
+      "diameterMm": 8,
+      "standardLengthM": 1,
+      "maxLengthM": 80
+    },
+    "network": "Gigabit RJ45",
+    "videoInterfaces": [
+      "RTSP",
+      "RTMP",
+      "ONVIF",
+      "SDK"
+    ]
+  },
+  "resolution": [
+    3840,
+    2160,
+    60
+  ],
+  "effectiveFovDeg": [
+    140,
+    88
+  ],
+  "reference": "整机包围盒中心，X 前 Y 左 Z 上，光心假设位于相机前端面中心",
+  "task": "wall",
+  "poses": [
+    {
+      "name": "顶",
+      "rearMm": [
+        751.5,
+        -104,
+        84.6
+      ],
+      "yawLeftDeg": 180,
+      "pitchDownDeg": -35,
+      "rollDeg": 0
+    },
+    {
+      "name": "后",
+      "rearMm": [
+        -1172.5,
+        0,
+        -60
+      ],
+      "yawLeftDeg": 180,
+      "pitchDownDeg": 0,
+      "rollDeg": 0
+    },
+    {
+      "name": "前",
+      "rearMm": [
+        1175.1,
+        0,
+        -39.9
+      ],
+      "yawLeftDeg": 0,
+      "pitchDownDeg": 15,
+      "rollDeg": 0
+    },
+    {
+      "name": "顶",
+      "rearMm": [
+        -751.5,
+        104,
+        84.6
+      ],
+      "yawLeftDeg": 0,
+      "pitchDownDeg": -35,
+      "rollDeg": 0
+    },
+    {
+      "name": "底",
+      "rearMm": [
+        751.5,
+        -104,
+        -204.6
+      ],
+      "yawLeftDeg": 180,
+      "pitchDownDeg": 35,
+      "rollDeg": 0
+    },
+    {
+      "name": "底",
+      "rearMm": [
+        -751.5,
+        104,
+        -204.6
+      ],
+      "yawLeftDeg": 0,
+      "pitchDownDeg": 35,
+      "rollDeg": 0
+    },
+    {
+      "name": "左前",
+      "rearMm": [
+        988.7,
+        332.6,
+        -60
+      ],
+      "yawLeftDeg": 120,
+      "pitchDownDeg": 0,
+      "rollDeg": 0
+    },
+    {
+      "name": "右前",
+      "rearMm": [
+        988.7,
+        -332.6,
+        -60
+      ],
+      "yawLeftDeg": -120,
+      "pitchDownDeg": 0,
+      "rollDeg": 0
+    },
+    {
+      "name": "左后",
+      "rearMm": [
+        -988.7,
+        332.9,
+        -60
+      ],
+      "yawLeftDeg": 60,
+      "pitchDownDeg": 0,
+      "rollDeg": 0
+    },
+    {
+      "name": "右后",
+      "rearMm": [
+        -988.7,
+        -332.9,
+        -60
+      ],
+      "yawLeftDeg": -60,
+      "pitchDownDeg": 0,
+      "rollDeg": 0
+    }
+  ]
+}
